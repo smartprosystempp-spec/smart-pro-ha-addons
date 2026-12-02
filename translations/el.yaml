@@ -1,0 +1,8 @@
+configuration:
+  broker_url:
+    name: Υπηρεσία ασφαλούς σύνδεσης Smart Pro
+    description: Προρυθμισμένο HTTPS endpoint του Smart Pro System. Δεν απαιτείται αλλαγή στην κανονική χρήση.
+  session_code:
+    name: Παλιό πεδίο κωδικού (legacy)
+    description: Διατηρείται μόνο για συμβατότητα παλαιότερων εγκαταστάσεων. Ο προσωρινός κωδικός εισάγεται αποκλειστικά από το Web UI και δεν αποθηκεύεται εδώ.
+network: {}
