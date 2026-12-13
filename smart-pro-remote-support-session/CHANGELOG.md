@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.2 — One copy of the app
+- The app now lives only in the folder `smart-pro-remote-support-session/`. The second copy at the top of the repository was removed, so Home Assistant always sees the same version.
+- No change in function.
+
+## 0.14.1 — Same look as Smart Pro System
+- Header like Smart Pro System and Managed Support: SP mark, title, version, «← Εφαρμογές».
+- Page body in one frame with the same colours, notices and buttons.
+- Display only. Session flow, code check, timing, messages, temporary Home Assistant account and the session script (phase-f 0.14.0) unchanged.
+
 ## 0.14.0 — Release 2 (πελάτης): συμπαγείς οθόνες, καθαρότερα κείμενα
 - Όλες οι οθόνες μικρότερες: χωράνε σε τάμπλετ και κινητό χωρίς κύλιση. Ο «τεχνικός συνδέθηκε» και ο χρόνος που απομένει είναι δίπλα-δίπλα.
 - Ο χρόνος που απομένει δείχνει 30 λεπτά (όχι 31): δεν μετράει το 1 λεπτό εκκίνησης. Η ώρα λήξης («λήγει στις ΩΩ:ΛΛ») μένει η ίδια με το Admin.

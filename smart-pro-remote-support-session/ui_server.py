@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlparse
 import ha_account
 import ha_proxy
 
-VERSION = "0.14.0"
+VERSION = "0.14.2"
 PORT = 8099
 OPTIONS_PATH = "/data/options.json"
 PHASE_SCRIPT = "/opt/smart-pro/phase-f-ui-0.14.0.sh"
@@ -364,11 +364,40 @@ def styles():
 :root{--bg:#07111f;--panel:#111e31;--panel2:#0d192a;--line:#29405e;--text:#f5f8fd;--muted:#a9bfd8;--accent:#65c7f7;--accent2:#89dcff;--success:#42d39d;--successbg:#0e322c;--warn:#f6c85f;--warnbg:#372d0b;--error:#ff8e8e;--errorbg:#3a1d24}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;padding:14px}.shell{width:min(680px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:0 18px 60px rgba(0,0,0,.28)}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:800}h1{font-size:clamp(22px,4vw,28px);line-height:1.15;margin:6px 0 8px}.lead{color:var(--muted);font-size:15px;line-height:1.45;margin:0 0 12px}.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px}.card strong{font-size:15px}label{display:block;font-weight:800;margin-bottom:6px}.hint{color:var(--muted);font-size:13px;line-height:1.45;margin:4px 0 8px}input[type=text]{width:100%;border:1px solid #395372;border-radius:11px;background:#081424;color:#fff;font-size:20px;letter-spacing:.08em;padding:11px 14px;outline:none;text-transform:uppercase}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(101,199,247,.14)}button{margin-top:10px;border:0;border-radius:11px;padding:12px 16px;background:var(--accent);color:#06111d;font-size:15px;font-weight:900;cursor:pointer;width:100%}button:hover{background:var(--accent2)}.notice{margin:0 0 10px;border-radius:12px;padding:10px 14px;display:flex;gap:3px;flex-direction:column;line-height:1.4;font-size:14px}.success{border:1px solid #329b7e;background:var(--successbg)}.warn{border:1px solid #967719;background:var(--warnbg)}.error{border:1px solid #a84f5f;background:var(--errorbg);color:#ffe6e9}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--success);margin-right:8px;box-shadow:0 0 0 4px rgba(66,211,157,.12)}.pulse{animation:pulse 1.5s infinite}@keyframes pulse{50%{opacity:.35}}.security{margin:10px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45}.security strong{color:var(--text)}.version{margin-top:12px;color:#7691b1;font-size:11px;text-align:center}
 .notice.info{background:var(--panel2);border:1px solid var(--line)}.notice.todo{background:var(--warnbg);border:2px solid var(--warn)}.step{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em;margin:0 0 6px}.strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}.strip .notice{margin:0}.msg{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#081424;border:1px solid var(--line);line-height:1.4;font-size:14px}.msg.tech{border-color:var(--accent)}.msg small{color:var(--muted)}a.btnlink{display:block;margin-top:10px;padding:11px 14px;border:1px solid var(--accent);border-radius:11px;color:var(--accent);font-weight:800;text-align:center;text-decoration:none;font-size:15px}a.btnlink:hover{background:rgba(101,199,247,.1)}a{color:var(--accent)}.opt{font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted)}@media(max-width:560px){.shell{padding:16px 14px}.strip{grid-template-columns:1fr}}
+/* 0.14.1 — Smart Pro System look: SP header, framed body, same palette and buttons. */
+body{background:radial-gradient(ellipse at 85% 0%,#133148 0%,#0c1521 47%,#090f18 100%);align-items:flex-start;padding:14px 18px 26px;color:#edf6ff}
+.shell{width:min(760px,100%);background:none;border:0;border-radius:0;padding:0;box-shadow:none}
+.sp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 9px;padding:12px 16px;border:1px solid #335972;border-radius:16px;background:linear-gradient(115deg,#162739,#142d3f 70%,#103c49)}
+.sp-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.sp-mark{width:38px;height:38px;flex:0 0 38px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;background:linear-gradient(145deg,#2457a9,#18416a)}
+.sp-head h1{font-size:18px;margin:0;line-height:1.25}
+.sp-sub{font-size:12px;color:#b9d2e3}
+.sp-back{flex:0 0 auto;min-height:34px;display:inline-flex;align-items:center;padding:7px 11px;border-radius:9px;border:1px solid #37637d;background:#153247;color:#dcf3ff;text-decoration:none;font-size:11.5px;font-weight:700;white-space:nowrap}
+.sp-back:hover{border-color:#6bdffa;background:#1b4f65}
+.sp-body{padding:14px;background:#0e1825;border:1px solid #2a4458;border-radius:15px}
+.step{display:inline-block;padding:3px 10px;border-radius:100px;border:1px solid #3a9fba;background:#11516b;color:#b8f6ff;font-size:11px;letter-spacing:.04em}
+.lead{color:#c3deec;font-size:14px}
+.card{background:#111e2d;border:1px solid #2e4b63;border-radius:12px}
+.notice{border-radius:10px;font-size:13px}
+.success{background:#15382e;border:1px solid #2f865b;color:#bdffdc}
+.warn{background:#40321b;border:1px solid #94733c;color:#ffe3a9}
+.error{background:#3f2026;border:1px solid #974253;color:#ffd3d8}
+.notice.info{background:#152b3c;border:1px solid #326e91;color:#c1e9fa}
+.notice.todo{background:#40321b;border:2px solid #c9993f;color:#ffe3a9}
+input[type=text]{background:#0b1726;border-color:#3b5d78;border-radius:10px}
+button{border:1px solid #388db9;border-radius:10px;background:linear-gradient(115deg,#2780b4,#226e9d);color:#fff;font-size:14px;font-weight:800}
+button:hover{background:linear-gradient(115deg,#2f92c9,#2780b4)}
+a.btnlink{border-color:#37637d;background:#153247;color:#dcf3ff;border-radius:10px;font-size:14px}
+a.btnlink:hover{background:#1b4f65}
+.msg{background:#0b1726;border-color:#2e4b63}.msg.tech{border-color:#3a9fba}
+.opt{color:#9bb6ca}.hint,.security{color:#a9c6d8}
+@media(max-width:560px){body{padding:10px}.sp-head{flex-wrap:wrap}}
 </style>'''
 
 def wrap(content,refresh=None):
     refresh_tag=f'<meta http-equiv="refresh" content="3;url=?flow={html.escape(refresh)}">' if refresh else ''
-    return f'''<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">{refresh_tag}<title>Smart Pro Remote Support</title>{styles()}</head><body><main class="shell"><div class="eyebrow">SMART PRO REMOTE SUPPORT</div><h1>Προσωρινή τεχνική υποστήριξη</h1>{content}<div class="version">Smart Pro System · Προσωρινή Υποστήριξη · v{VERSION}</div></main></body></html>'''.encode("utf-8")
+    # 0.14.1 — Same header and colours as Smart Pro System / Managed Support.
+    return f'''<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">{refresh_tag}<title>Smart Pro Remote Support</title>{styles()}</head><body><main class="shell"><header class="sp-head"><div class="sp-brand"><div class="sp-mark" aria-hidden="true">SP</div><div><h1>Smart Pro Remote Support</h1><div class="sp-sub">Προσωρινή τεχνική υποστήριξη · v{VERSION}</div></div></div><a class="sp-back" href="/config/apps/installed" target="_top" aria-label="Επιστροφή στις εγκατεστημένες εφαρμογές Home Assistant">← Εφαρμογές</a></header><section class="sp-body">{content}</section></main></body></html>'''.encode("utf-8")
 
 def entry_page(status=None,message=None):
     notice=f'<div class="notice error"><strong>Δεν ολοκληρώθηκε η επιβεβαίωση.</strong><span>{html.escape(message or "")}</span></div>' if status=='error' else ''
