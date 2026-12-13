@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.3 — Clear message when the service is unreachable
+- If Smart Pro does not answer properly (maintenance, site protection, server error), the customer sees «Η υπηρεσία Smart Pro δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγα λεπτά.» instead of «μη αναμενόμενη απάντηση».
+
 ## 0.14.2 — One copy of the app
 - The app now lives only in the folder `smart-pro-remote-support-session/`. The second copy at the top of the repository was removed, so Home Assistant always sees the same version.
 - No change in function.

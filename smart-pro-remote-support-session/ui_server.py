@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlparse
 import ha_account
 import ha_proxy
 
-VERSION = "0.14.2"
+VERSION = "0.14.3"
 PORT = 8099
 OPTIONS_PATH = "/data/options.json"
 PHASE_SCRIPT = "/opt/smart-pro/phase-f-ui-0.14.0.sh"
@@ -59,7 +59,11 @@ def broker_validate(code):
     except Exception:
         return False,"network","Δεν ήταν δυνατή η ασφαλής επικοινωνία με το Smart Pro System.",None
     try: data=json.loads(body.decode("utf-8"))
-    except Exception: return False,"unexpected","Η υπηρεσία επέστρεψε μη αναμενόμενη απάντηση.",None
+    except Exception:
+        # 0.14.3: a non-JSON reply (e.g. site maintenance / protection page, 401/5xx) means the service is not reachable right now.
+        if status in (401,403,429,500,502,503,504):
+            return False,"unavailable","Η υπηρεσία Smart Pro δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγα λεπτά.",None
+        return False,"unexpected","Η υπηρεσία επέστρεψε μη αναμενόμενη απάντηση.",None
     if status==200 and data.get("valid") is True:
         raw_contract=data.get("support_contract") if isinstance(data,dict) else None
         contract={"kind":"unknown","duration_minutes":0,"duration_source":"none","production_runtime_enabled":False,"qa_runtime_seconds":60,"startup_grace_seconds":0,"max_runtime_seconds":60}
