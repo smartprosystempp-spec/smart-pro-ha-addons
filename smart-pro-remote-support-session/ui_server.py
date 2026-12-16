@@ -18,7 +18,7 @@ from urllib.parse import parse_qs, urlparse
 import ha_account
 import ha_proxy
 
-VERSION = "0.14.3"
+VERSION = "0.14.4"
 PORT = 8099
 OPTIONS_PATH = "/data/options.json"
 PHASE_SCRIPT = "/opt/smart-pro/phase-f-ui-0.14.0.sh"

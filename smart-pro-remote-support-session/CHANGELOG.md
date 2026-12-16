@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.4 — Session does not stop on a short server error
+- If the Smart Pro server answers with a short error during a session (server error or overload), the session keeps running and tries again, within the same 30-second limit as for network drops.
+- When the session does stop for this reason, the log now shows the server's code and reason.
+
 ## 0.14.3 — Clear message when the service is unreachable
 - If Smart Pro does not answer properly (maintenance, site protection, server error), the customer sees «Η υπηρεσία Smart Pro δεν είναι διαθέσιμη αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγα λεπτά.» instead of «μη αναμενόμενη απάντηση».
 

@@ -791,8 +791,25 @@ else
     fi
     WATCH_PAYLOAD=""
     if [ "$WATCH_HTTP" != "200" ] || ! jq empty "$EXECUTION_WATCH_RESPONSE" >/dev/null 2>&1; then
-      RESULT_CODE="watch_failed"
+      # 0.14.4: γράφεται ο κωδικός/λόγος του server· στιγμιαία σφάλματα server (5xx/429/κενό ή μη έγκυρο JSON)
+      # αντιμετωπίζονται όπως οι διακοπές δικτύου, μέσα στο ίδιο bounded grace.
+      WATCH_ERR_REASON="$(jq -r '(.data.reason // .code // empty)' "$EXECUTION_WATCH_RESPONSE" 2>/dev/null | tr -cd 'a-z0-9_' | cut -c1-60)"
       rm -f "$EXECUTION_WATCH_RESPONSE"
+      WATCH_FAIL_TS="$(date +%s)"
+      WATCH_SINCE_OK=$((WATCH_FAIL_TS - LAST_WATCH_OK_TS))
+      case "$WATCH_HTTP" in
+        5??|429|000|"") WATCH_TRANSIENT=1 ;;
+        200) WATCH_TRANSIENT=1 ;;
+        *) WATCH_TRANSIENT=0 ;;
+      esac
+      if [ "$WATCH_TRANSIENT" -eq 1 ] && [ "$WATCH_SINCE_OK" -lt "$WATCH_TRANSPORT_GRACE_SECONDS" ]; then
+        WATCH_TRANSPORT_DEGRADED=1
+        echo "WATCH SERVER DEGRADED: HTTP ${WATCH_HTTP:-κενό}${WATCH_ERR_REASON:+ ($WATCH_ERR_REASON)}; ${WATCH_SINCE_OK}s από το τελευταίο έγκυρο watch· νέα προσπάθεια σε 2s."
+        sleep 2
+        continue
+      fi
+      echo "WATCH SERVER FAIL-CLOSED: HTTP ${WATCH_HTTP:-κενό}${WATCH_ERR_REASON:+ ($WATCH_ERR_REASON)}; ${WATCH_SINCE_OK}s από το τελευταίο έγκυρο watch."
+      RESULT_CODE="watch_failed"
       break
     fi
     LAST_WATCH_OK_TS="$(date +%s)"

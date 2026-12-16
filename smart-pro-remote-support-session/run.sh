@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-VERSION="0.14.3"
+VERSION="0.14.4"
 PORT="8099"
 
 umask 077
